@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verso Clips — Estudio de Video con Letra y Música</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --panel: #141822;
+      --panel-2: #1c2230;
+      --text: #f3f5f9;
+      --muted: #9aa3b2;
+      --accent: #ff3b6b;
+      --accent-2: #22d3ee;
+      --ok: #22c55e;
+      --paypal: #0070ba;
+      --gold: #f59e0b;
+      --border: rgba(255,255,255,0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(255,59,107,0.12), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(34,211,238,0.10), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 13, 18, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand span.badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(34, 211, 238, 0.15);
+      color: var(--accent-2);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+
+    .wallet {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .credits-pill {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #ff6b4a);
+      color: #fff;
+    }
+
+    .btn-ad {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--accent-2);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-clp {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      width: 100%;
+    }
+
+    .btn-paypal {
+      background: rgba(0, 112, 186, 0.24);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      width: 100%;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 20px 40px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 920px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 12px 0 6px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    canvas {
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #07090e;
+      max-width: 100%;
+      height: auto;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+    }
+
+    .packs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .packs { grid-template-columns: 1fr; }
+    }
+
+    .pack {
+      position: relative;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pack.popular {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+    }
+
+    .tag-popular {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #111;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pack strong { display: block; font-size: 1rem; margin-bottom: 4px; }
+    .pack .price { font-size: 1.15rem; font-weight: 800; color: #fff; margin: 4px 0; }
+    .pack .usd-price { font-size: 0.85rem; color: #7dd3fc; font-weight: 700; margin-bottom: 4px; }
+    .pack .detail { color: var(--muted); font-size: 0.78rem; line-height: 1.35; }
+
+    .pay-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .modal h3 { margin: 0 0 8px; }
+    .modal p { color: var(--muted); font-size: 0.9rem; margin: 0 0 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>🎬 Verso Clips</span>
+      <span class="badge">CLP + PAYPAL • MVP</span>
+    </div>
+    <div class="wallet">
+      <div class="credits-pill">⚡ Créditos: <span id="creditsCount">5</span></div>
+      <button class="btn-ad" id="watchAdBtn">📺 Anuncio (+1 crédito • 2/2 hoy)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Configura tu video con letra o música</h2>
+
+      <label for="trackTitle">Título del tema o concepto</label>
+      <input id="trackTitle" type="text" value="De Chile pa'l mundo" />
+
+      <div class="row-2">
+        <div>
+          <label for="aspectRatio">Formato de salida</label>
+          <select id="aspectRatio">
+            <option value="9:16">Vertical 9:16 (TikTok / Reels / Shorts)</option>
+            <option value="16:9">Horizontal 16:9 (YouTube)</option>
+          </select>
+        </div>
+        <div>
+          <label for="qualityTier">Calidad / Modo de generación</label>
+          <select id="qualityTier">
+            <option value="basic">Básico con marca de agua (1 crédito)</option>
+            <option value="clean">Limpio 1080p sin marca de agua (2 créditos)</option>
+            <option value="ai_realistic">Escena Realista IA + sin marca (5 créditos)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="visualStyle">Ambiente visual</label>
+          <select id="visualStyle">
+            <option value="calle">Nocturno urbano / cálido</option>
+            <option value="neon">Neón / club nocturno</option>
+            <option value="cinematic">Cinematográfico / atmósfera profunda</option>
+          </select>
+        </div>
+        <div>
+          <label for="bpm">Ritmo (BPM)</label>
+          <input id="bpm" type="text" value="104" />
+        </div>
+      </div>
+
+      <label for="audioFile">Subir pista o audio opcional (MP3 / WAV / OGG)</label>
+      <input id="audioFile" type="file" accept="audio/*" />
+
+      <label for="lyricsInput">Letra o guion (una frase por línea)</label>
+      <textarea id="lyricsInput">Arrancamos de cero pero con la mente clara
+Las luces de la noche iluminan la jugada
+Cuando suena este ritmo nadie nos detiene
+De Chile pa'l mundo entero lo mejor ya viene</textarea>
+
+      <div class="actions">
+        <button class="btn-primary" id="generateBtn">✨ Generar clip (1 crédito)</button>
+        <button class="btn-secondary" id="playBtn" disabled>▶ Vista previa</button>
+        <button class="btn-secondary" id="exportBtn" disabled>⬇ Descargar video (.webm)</button>
+        <button class="btn-secondary" id="stopBtn" disabled>⏹ Detener</button>
+      </div>
+      <div class="hint" id="statusText">Tienes 5 créditos gratis de bienvenida. Elige modo y presiona Generar.</div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
+
+      <h2>2. Recargar créditos (Pesos Chilenos o PayPal USD)</h2>
+      <div class="packs">
+        <div class="pack">
+          <div>
+            <strong>Pack Inicio</strong>
+            <div class="price">$2.990 CLP</div>
+            <div class="usd-price">o US$ 3,99 PayPal</div>
+            <div class="detail">15 créditos ($199 CLP c/u)<br>Hasta 7 clips limpios</div>
+          </div>
+          <div class="pay-buttons">
+            <button class="btn-clp buy-btn" data-pack="inicio" data-method="CLP" data-credits="15" data-label="Inicio $2.990 CLP">Pagar en Pesos</button>
+            <button class="btn-paypal buy-btn" data-pack="inicio" data-method="PayPal" data-credits="15" data-label="Inicio US$ 3,99 PayPal">Pagar con PayPal</button>
+          </div>
+        </div>
+
+        <div class="pack popular">
+          <span class="tag-popular">MÁS VENDIDO • 20% AHORRO</span>
+          <div>
+            <strong>Pack Creador</strong>
+            <div class="price">$7.990 CLP</div>
+            <div class="usd-price">o US$ 9,99 PayPal</div>
+            <div class="detail">50 créditos ($160 CLP c/u)<br>Hasta 25 clips limpios</div>
+          </div>
+          <div class="pay-buttons">
+            <button class="btn-clp buy-btn" data-pack="creador" data-method="CLP" data-credits="50" data-label="Creador $7.990 CLP">Pagar en Pesos</button>
+            <button class="btn-paypal buy-btn" data-pack="creador" data-method="PayPal" data-credits="50" data-label="Creador US$ 9,99 PayPal">Pagar con PayPal</button>
+          </div>
+        </div>
+
+        <div class="pack">
+          <div>
+            <strong>Pack Estudio</strong>
+            <div class="price">$17.990 CLP</div>
+            <div class="usd-price">o US$ 19,99 PayPal</div>
+            <div class="detail">140 créditos ($128 CLP c/u)<br>Hasta 70 clips limpios</div>
+          </div>
+          <div class="pay-buttons">
+            <button class="btn-clp buy-btn" data-pack="estudio" data-method="CLP" data-credits="140" data-label="Estudio $17.990 CLP">Pagar en Pesos</button>
+            <button class="btn-paypal buy-btn" data-pack="estudio" data-method="PayPal" data-credits="140" data-label="Estudio US$ 19,99 PayPal">Pagar con PayPal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card stage-wrap">
+      <h2>3. Lienzo de render y exportación</h2>
+      <canvas id="videoCanvas" width="360" height="640"></canvas>
+      <div class="hint">
+        El botón <strong>Descargar video (.webm)</strong> graba este lienzo en tiempo real para que puedas subirlo directo a redes.
+      </div>
+    </section>
+  </main>
+
+  <div id="adModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Anuncio patrocinado</h3>
+      <p id="adCountdownText">Espera 4 segundos para ganar +1 crédito...</p>
+      <button class="btn-secondary" id="closeAdBtn" disabled>Reclamar +1 crédito</button>
+    </div>
+  </div>
+
+  <script>
+    // Pega aquí tus enlaces reales cuando tengas tu cuenta de cobro o PayPal.
+    // Si lo dejas vacío (""), el prototipo simula la compra y suma los créditos al instante.
+    const PAYMENT_LINKS = {
+      CLP: {
+        inicio: "",
+        creador: "",
+        estudio: ""
+      },
+      PayPal: {
+        inicio: "",
+        creador: "",
+        estudio: ""
+      }
+    };
+
+    let credits = 5;
+    let adsLeftToday = 2;
+    let lines = [];
+    let activeTier = "basic";
+    let animFrame = null;
+    let isPlaying = false;
+    let startTime = 0;
+    let audioEl = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+
+    const canvas = document.getElementById("videoCanvas");
+    const ctx = canvas.getContext("2d");
+    const creditsEl = document.getElementById("creditsCount");
+    const watchAdBtn = document.getElementById("watchAdBtn");
+    const qualityTierEl = document.getElementById("qualityTier");
+    const generateBtn = document.getElementById("generateBtn");
+    const playBtn = document.getElementById("playBtn");
+    const exportBtn = document.getElementById("exportBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const statusTextEl = document.getElementById("statusText");
+
+    const tierCosts = { basic: 1, clean: 2, ai_realistic: 5 };
+
+    function updateWalletUI() {
+      creditsEl.textContent = credits;
+      watchAdBtn.textContent = `📺 Anuncio (+1 crédito • ${adsLeftToday}/2 hoy)`;
+      watchAdBtn.disabled = adsLeftToday <= 0;
+    }
+
+    function updateGenerateButtonLabel() {
+      const cost = tierCosts[qualityTierEl.value];
+      generateBtn.textContent = `✨ Generar clip (${cost} ${cost === 1 ? "crédito" : "créditos"})`;
+    }
+
+    qualityTierEl.addEventListener("change", updateGenerateButtonLabel);
+
+    document.getElementById("aspectRatio").addEventListener("change", (e) => {
+      if (e.target.value === "9:16") {
+        canvas.width = 360;
+        canvas.height = 640;
+      } else {
+        canvas.width = 640;
+        canvas.height = 360;
+      }
+      drawIdleFrame();
+    });
+
+    document.getElementById("audioFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (audioEl) audioEl.pause();
+      audioEl = new Audio(URL.createObjectURL(file));
+      statusTextEl.textContent = `Audio cargado: ${file.name}`;
+    });
+
+    function getPalette(style) {
+      if (style === "neon") return { c1: "#ff3b6b", c2: "#22d3ee", bg: "#090d1c" };
+      if (style === "cinematic") return { c1: "#6366f1", c2: "#0ea5e9", bg: "#070b14" };
+      return { c1: "#f59e0b", c2: "#ef4444", bg: "#120d0c" };
+    }
+
+    function wrapText(text, maxWidth) {
+      const words = text.split(" ");
+      const wrapped = [];
+      let current = "";
+      for (const w of words) {
+        const test = current ? `${current} ${w}` : w;
+        if (ctx.measureText(test).width > maxWidth && current) {
+          wrapped.push(current);
+          current = w;
+        } else {
+          current = test;
+        }
+      }
+      if (current) wrapped.push(current);
+      return wrapped;
+    }
+
+    function renderFrame(elapsedMs) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const style = document.getElementById("visualStyle").value;
+      const title = document.getElementById("trackTitle").value.trim() || "Verso Clips";
+      const bpm = Math.max(60, Math.min(180, parseInt(document.getElementById("bpm").value, 10) || 104));
+      const palette = getPalette(style);
+
+      const beatPhase = (elapsedMs / 1000) * (bpm / 60) * Math.PI * 2;
+      const pulse = (Math.sin(beatPhase) + 1) * 0.5;
+
+      ctx.fillStyle = palette.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const g1 = ctx.createRadialGradient(
+        w * 0.3 + Math.sin(elapsedMs * 0.001) * 25,
+        h * 0.3,
+        10,
+        w * 0.3,
+        h * 0.3,
+        w * (0.55 + pulse * 0.12)
+      );
+      g1.addColorStop(0, palette.c1 + "66");
+      g1.addColorStop(1, "transparent");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, w, h);
+
+      const g2 = ctx.createRadialGradient(
+        w * 0.72,
+        h * 0.72 + Math.cos(elapsedMs * 0.001) * 25,
+        10,
+        w * 0.72,
+        h * 0.72,
+        w * (0.5 + pulse * 0.1)
+      );
+      g2.addColorStop(0, palette.c2 + "55");
+      g2.addColorStop(1, "transparent");
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.font = "bold 14px system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(title, 18, 30);
+
+      if (activeTier === "ai_realistic") {
+        ctx.fillStyle = "rgba(34,211,238,0.22)";
+        ctx.fillRect(18, 40, 142, 22);
+        ctx.fillStyle = "#67e8f9";
+        ctx.font = "bold 11px system-ui, sans-serif";
+        ctx.fillText("MODO ESCENA REALISTA", 25, 55);
+      }
+
+      if (activeTier === "basic") {
+        ctx.fillStyle = "rgba(0,0,0,0.6)";
+        ctx.fillRect(w - 156, 14, 140, 24);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 11px system-ui, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("VERSO CLIPS • FREE", w - 22, 30);
+      }
+
+      const lineDuration = 2400;
+      const idx = lines.length ? Math.min(lines.length - 1, Math.floor(elapsedMs / lineDuration)) : 0;
+      const currentText = lines.length ? lines[idx] : "Tu clip listo para redes";
+
+      ctx.textAlign = "center";
+      const fontSize = w < 450 ? 22 : 26;
+      ctx.font = `800 ${fontSize}px system-ui, sans-serif`;
+      const wrapped = wrapText(currentText, w - 56);
+      const lineHeight = fontSize * 1.28;
+      const blockHeight = wrapped.length * lineHeight + 22;
+      const startY = (h - blockHeight) / 2;
+
+      ctx.fillStyle = "rgba(0,0,0,0.48)";
+      ctx.fillRect(20, startY - 10, w - 40, blockHeight);
+
+      ctx.fillStyle = "#ffffff";
+      wrapped.forEach((line, i) => {
+        ctx.fillText(line, w / 2, startY + 20 + i * lineHeight);
+      });
+
+      const barCount = 11;
+      const barWidth = 6;
+      const gap = 6;
+      const totalBarsW = barCount * barWidth + (barCount - 1) * gap;
+      const baseX = (w - totalBarsW) / 2;
+
+      for (let i = 0; i < barCount; i++) {
+        const wave = Math.abs(Math.sin(beatPhase + i * 0.65));
+        const bh = 8 + wave * 28;
+        ctx.fillStyle = i % 2 === 0 ? palette.c2 : palette.c1;
+        ctx.fillRect(baseX + i * (barWidth + gap), h - 24 - bh, barWidth, bh);
+      }
+    }
+
+    function drawIdleFrame() {
+      renderFrame(0);
+    }
+
+    generateBtn.addEventListener("click", () => {
+      const tier = qualityTierEl.value;
+      const cost = tierCosts[tier];
+
+      if (credits < cost) {
+        statusTextEl.textContent = `Necesitas ${cost} créditos para este modo. Recarga un pack o mira un anuncio.`;
+        return;
+      }
+
+      const raw = document.getElementById("lyricsInput").value
+        .split("\n")
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      if (!raw.length) {
+        statusTextEl.textContent = "Escribe al menos una frase en la letra.";
+        return;
+      }
+
+      credits -= cost;
+      activeTier = tier;
+      lines = raw;
+      updateWalletUI();
+      drawIdleFrame();
+      playBtn.disabled = false;
+      exportBtn.disabled = false;
+      statusTextEl.textContent = `Clip generado (-${cost} créditos). Ya puedes previsualizarlo o descargarlo.`;
+    });
+
+    function stopAll() {
+      isPlaying = false;
+      if (animFrame) cancelAnimationFrame(animFrame);
