@@ -1,1 +1,373 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verso Clips — Estudio de Letras y Clips</title>
+  <style
+    :root {
+      --bg: #0c0e14;
+      --panel: #151924;
+      --panel-2: #1d2230;
+      --text: #f3f5fa;
+      --muted: #9aa3b8;
+      --accent: #ff3b5c;
+      --accent-2: #ffb800;
+      --border: rgba(255, 255, 255, 0.1);
+      --ok: #22c55e;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.4px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 59, 92, 0.18);
+      color: #ff758d;
+      border: 1px solid rgba(255, 59, 92, 0.4);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 16px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    @media (min-width: 860px) {
+      .grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 20px;
+      }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card h2 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 10px;
+    }
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      font-family: inherit;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-gold {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: #111;
+    }
+    .stage {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      max-height: 520px;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top, #28193d 0%, #0d1018 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      text-align: center;
+    }
+    .stage-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .lyric-box {
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+    }
+    .lyric-next {
+      font-size: 0.85rem;
+      color: var(--muted);
+      min-height: 22px;
+    }
+    audio {
+      width: 100%;
+      margin-top: 12px;
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--ok);
+    }
+    .lines-preview {
+      margin-top: 12px;
+      max-height: 150px;
+      overflow-y: auto;
+      background: var(--panel-2);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .lines-preview div.active {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>Verso Clips</span>
+      <span class="badge">BETA WEB</span>
+    </div>
+    <div style="font-size: 0.82rem; color: var(--muted);">
+      Crea clips con letra sincronizada desde tu navegador
+    </div>
+  </header>
+  <main class="grid">
+    <section class="card">
+      <h2>1. Pista y letra del tema</h2>
+      <label for="trackTitle">Título del clip o canción</label>
+      <input id="trackTitle" type="text" placeholder="Ej: Ruta Nocturna — Verso Clips" value="Mi Primer Verso Clip" />
+      <label for="audioFile">Subir audio (MP3 / WAV / OGG)</label>
+      <input id="audioFile" type="file" accept="audio/*" />
+      <label for="themeBg">Estilo visual del fondo</label>
+      <select id="themeBg">
+        <option value="radial-gradient(circle at top, #28193d 0%, #0d1018 70%)">Morado Nocturno</option>
+        <option value="radial-gradient(circle at top, #4a1220 0%, #0d0e13 70%)">Rojo Urbano</option>
+        <option value="radial-gradient(circle at top, #0f3b2e 0%, #091012 70%)">Verde Cancha</option>
+        <option value="radial-gradient(circle at top, #3b2d0c 0%, #0e0d0b 70%)">Dorado Clásico</option>
+      </select>
+      <label for="lyricsInput">Letra (una frase o verso por línea)</label>
+      <textarea id="lyricsInput" placeholder="Escribe o pega aquí la letra, una línea por verso...">Arrancamos temprano con la mente firme
+Cada verso pesa como fierro en la calle
+No se baja el ritmo cuando aprieta el turno
+Lo que cuesta sangre después se disfruta</textarea>
+      <label for="secondsPerLine">Segundos por verso (avance automático)</label>
+      <select id="secondsPerLine">
+        <option value="2">2 segundos</option>
+        <option value="3" selected>3 segundos</option>
+        <option value="4">4 segundos</option>
+        <option value="5">5 segundos</option>
+      </select>
+      <div class="row">
+        <button class="btn-primary" id="btnStart">▶ Reproducir clip</button>
+        <button id="btnStop">⏹ Detener</button>
+        <button id="btnPrev">⬅ Verso anterior</button>
+        <button class="btn-gold" id="btnNext">Siguiente verso ➡</button>
+      </div>
+      <div class="row">
+        <button id="btnExport">💾 Descargar guion (.TXT)</button>
+      </div>
+      <div class="status" id="statusMsg">Listo para probar tu letra.</div>
+    </section>
+    <section class="card">
+      <h2>2. Vista previa del clip</h2>
+      <div class="stage" id="stage">
+        <div class="stage-title" id="stageTitle">MI PRIMER VERSO CLIP</div>
+        <div class="lyric-box" id="currentLyric">Toca "Reproducir clip" para iniciar</div>
+        <div class="lyric-next" id="nextLyric"></div>
+      </div>
+      <audio id="player" controls></audio>
+      <div class="lines-preview" id="linesList"></div>
+    </section>
+  </main>
+  <script>
+    const trackTitle = document.getElementById("trackTitle");
+    const audioFile = document.getElementById("audioFile");
+    const themeBg = document.getElementById("themeBg");
+    const lyricsInput = document.getElementById("lyricsInput");
+    const secondsPerLine = document.getElementById("secondsPerLine");
+    const stage = document.getElementById("stage");
+    const stageTitle = document.getElementById("stageTitle");
+    const currentLyric = document.getElementById("currentLyric");
+    const nextLyric = document.getElementById("nextLyric");
+    const player = document.getElementById("player");
+    const linesList = document.getElementById("linesList");
+    const statusMsg = document.getElementById("statusMsg");
+    let lines = [];
+    let index = 0;
+    let timer = null;
+    function getLines() {
+      return lyricsInput.value
+        .split("\n")
+        .map(l => l.trim())
+        .filter(Boolean);
+    }
+    function renderList() {
+      lines = getLines();
+      linesList.innerHTML = "";
+      lines.forEach((line, i) => {
+        const div = document.createElement("div");
+        div.textContent = `${i + 1}. ${line}`;
+        if (i === index) div.classList.add("active");
+        linesList.appendChild(div);
+      });
+    }
+    function updateStage() {
+      lines = getLines();
+      stageTitle.textContent = (trackTitle.value.trim() || "VERSO CLIPS").toUpperCase();
+      stage.style.background = themeBg.value;
+      if (!lines.length) {
+        currentLyric.textContent = "Escribe al menos una línea de letra";
+        nextLyric.textContent = "";
+        renderList();
+        return;
+      }
+      if (index < 0) index = 0;
+      if (index >= lines.length) index = lines.length - 1;
+      currentLyric.textContent = lines[index];
+      nextLyric.textContent = lines[index + 1] ? `Siguiente: ${lines[index + 1]}` : "Fin de la letra";
+      renderList();
+    }
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+    function startAuto() {
+      stopAuto();
+      lines = getLines();
+      if (!lines.length) {
+        updateStage();
+        return;
+      }
+      index = 0;
+      updateStage();
+      if (player.src) player.play().catch(() => {});
+      const ms = Number(secondsPerLine.value) * 1000;
+      timer = setInterval(() => {
+        if (index + 1 < lines.length) {
+          index++;
+          updateStage();
+        } else {
+          stopAuto();
+          statusMsg.textContent = "Clip completado.";
+        }
+      }, ms);
+      statusMsg.textContent = "Reproduciendo secuencia de versos...";
+    }
+    audioFile.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      player.src = URL.createObjectURL(file);
+      statusMsg.textContent = `Audio cargado: ${file.name}`;
+    });
+    document.getElementById("btnStart").addEventListener("click", startAuto);
+    document.getElementById("btnStop").addEventListener("click", () => {
+      stopAuto();
+      player.pause();
+      statusMsg.textContent = "Detenido.";
+    });
+    document.getElementById("btnNext").addEventListener("click", () => {
+      stopAuto();
+      lines = getLines();
+      if (index + 1 < lines.length) index++;
+      updateStage();
+    });
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      stopAuto();
+      if (index > 0) index--;
+      updateStage();
+    });
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const title = trackTitle.value.trim() || "verso-clips";
+      const content = `Título: ${title}\n\n${getLines().join("\n")}`;
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/gi, "-")}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      statusMsg.textContent = "Guion descargado.";
+    });
+    [trackTitle, themeBg, lyricsInput].forEach(el => {
+      el.addEventListener("input", updateStage);
+    });
+    updateStage();
+  </script>
+</body>
+  </html>
+  
